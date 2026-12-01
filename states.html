@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>States & Union Territories | Heritage Explorer</title>
+<meta name="description" content="Browse heritage destinations across all 28 Indian states and 8 Union Territories.">
+<meta name="theme-color" content="#101D2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="he-body" id="top">
+<a class="he-skip" href="#main">Skip to content</a>
+<header id="he-header"></header>
+<noscript><p style="padding:96px 24px">Heritage Explorer needs JavaScript. <a href="index.html">Home</a> · <a href="explore.html">Explore</a> · <a href="states.html">States</a> · <a href="map.html">Map</a> · <a href="login.html">Login</a></p></noscript>
+<main id="main" class="he-page">
+<section class="he-hero"><div class="he-container">
+  <span class="he-eyebrow">Directory</span>
+  <h1>State-Wise Heritage Directory</h1>
+  <p>Traverse the architectural traditions, dynasties and sacred landscapes of India&rsquo;s 28 States and 8 Union Territories.</p>
+  <div class="he-console" style="max-width:860px">
+    <div class="he-searchbar"><span class="he-material lead" aria-hidden="true">travel_explore</span>
+      <input class="he-input" id="state-search-input" type="search" autocomplete="off" placeholder="Search a state, UT or place (e.g. Rajasthan, Ladakh, Hampi)…" aria-label="Search states and union territories">
+      <button class="he-btn he-btn-light" type="button" id="state-search-clear" hidden>Clear</button></div>
+    <div class="he-pills" id="regional-filter-group" style="padding:0;margin:0;max-width:none" role="group" aria-label="Filter by region">
+      <button class="he-chip is-active" type="button" data-filter="all">All regions</button>
+      <button class="he-chip" type="button" data-filter="north">Northern</button><button class="he-chip" type="button" data-filter="south">Southern</button>
+      <button class="he-chip" type="button" data-filter="west">Western</button><button class="he-chip" type="button" data-filter="east">Eastern</button>
+      <button class="he-chip" type="button" data-filter="central">Central</button><button class="he-chip" type="button" data-filter="northeast">North-Eastern</button>
+      <button class="he-chip" type="button" data-filter="ut">Union Territories</button></div>
+  </div>
+</div></section>
+<section class="he-section" style="padding-bottom:10px"><div class="he-container">
+  <span class="he-eyebrow" style="color:var(--he-gold-dark)">Most catalogued</span><h2 class="he-h2">Featured cultural epicentres</h2>
+  <p class="he-help" style="margin:0 0 22px;font-size:14px">The four states with the most destinations in the catalogue.</p>
+  <div class="he-state-grid" id="top-states"></div></div></section>
+<section class="he-section" id="all-states"><div class="he-container">
+  <div class="he-meta-bar"><div><h2>All states &amp; Union Territories</h2><p id="states-count" aria-live="polite"></p></div></div>
+  <div class="he-state-grid" id="states-card-grid"></div>
+  <div class="he-empty" id="states-empty" hidden><span class="he-material">search_off</span><h3>No state or UT matches</h3><p>Check the spelling or reset the filters.</p><button class="he-btn he-btn-gold" type="button" id="states-reset">Reset</button></div>
+</div></section>
+</main>
+<footer id="he-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/places-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/states.js"></script>
+</body>
+</html>

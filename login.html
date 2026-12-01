@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Heritage Explorer</title>
+<meta name="description" content="Log in or create a Heritage Explorer account to save places and plan visits.">
+<meta name="theme-color" content="#101D2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="he-body" id="top">
+<a class="he-skip" href="#main">Skip to content</a>
+<header id="he-header"></header>
+<noscript><p style="padding:96px 24px">Heritage Explorer needs JavaScript. <a href="index.html">Home</a> · <a href="explore.html">Explore</a> · <a href="states.html">States</a> · <a href="map.html">Map</a> · <a href="login.html">Login</a></p></noscript>
+<main id="main" class="he-page">
+<div class="he-auth-wrap"><div class="he-auth-card">
+  <div id="auth-signedin" hidden>
+    <h1>You&rsquo;re signed in.</h1><p class="he-sub">Signed in as <b id="signedin-name"></b> (<span id="signedin-email"></span>).</p>
+    <a class="he-btn he-btn-block" id="signedin-go" href="user.html"><span class="he-material">dashboard</span>Go to my dashboard</a>
+    <div style="height:10px"></div><button class="he-btn he-btn-light he-btn-block" type="button" id="signedin-logout"><span class="he-material">logout</span>Logout</button>
+  </div>
+  <div id="auth-flow">
+    <h1 id="auth-title">Welcome back, explorer.</h1><p class="he-sub" id="auth-sub"></p>
+    <div class="he-tabs" id="auth-tabs" role="tablist"><button type="button" role="tab" data-mode="signin" aria-selected="true">Log in</button><button type="button" role="tab" data-mode="signup" aria-selected="false">Sign up</button></div>
+    <form id="auth-form" novalidate>
+      <div class="he-field" id="row-name" hidden><label for="auth-name">Full name</label><input class="he-input" id="auth-name" autocomplete="name" maxlength="80" placeholder="Your name"></div>
+      <div class="he-field" id="row-email"><label for="auth-email">Email address</label><input class="he-input" id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="he-field" id="row-password"><label for="auth-password" id="auth-password-label">Password</label><div class="he-pw"><input class="he-input" id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters"><button type="button" data-toggle-pw="auth-password" aria-label="Show password" aria-pressed="false"><span class="he-material">visibility</span></button></div></div>
+      <div class="he-field" id="row-confirm" hidden><label for="auth-confirm">Confirm password</label><div class="he-pw"><input class="he-input" id="auth-confirm" type="password" autocomplete="new-password" placeholder="Repeat password"><button type="button" data-toggle-pw="auth-confirm" aria-label="Show password" aria-pressed="false"><span class="he-material">visibility</span></button></div></div>
+      <button class="he-btn he-btn-gold he-btn-block" id="auth-submit" type="submit"><span id="auth-submit-label">Log in</span></button>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="he-linkbtn" type="button" id="forgot-link">Forgot password?</button><button class="he-linkbtn" type="button" id="back-link" hidden>← Back to login</button></div>
+      <p class="he-msg" id="auth-message" role="status" aria-live="polite"></p>
+      <div id="resend-wrap" hidden><button class="he-linkbtn" type="button" id="resend-btn">Resend confirmation email</button></div>
+    </form>
+    <div class="he-setup" id="setup-box" hidden></div>
+    <p class="he-help" style="margin:18px 0 0">Passwords are handled by Supabase Auth. <a href="index.html" style="color:var(--he-gold-dark)">Back to home</a></p>
+  </div>
+</div></div>
+</main>
+<footer id="he-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/places-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

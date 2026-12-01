@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Heritage Places | Heritage Explorer</title>
+<meta name="description" content="Search and filter forts, temples, caves, stepwells and UNESCO World Heritage Sites across India by state, category and historical period.">
+<meta name="theme-color" content="#101D2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="he-body" id="top">
+<a class="he-skip" href="#main">Skip to content</a>
+<header id="he-header"></header>
+<noscript><p style="padding:96px 24px">Heritage Explorer needs JavaScript. <a href="index.html">Home</a> · <a href="explore.html">Explore</a> · <a href="states.html">States</a> · <a href="map.html">Map</a> · <a href="login.html">Login</a></p></noscript>
+<main id="main" class="he-page">
+<section class="he-hero" style="padding-bottom:36px"><div class="he-container">
+  <span class="he-eyebrow">Heritage atlas</span>
+  <h1>Explore India&rsquo;s Living History</h1>
+  <p>Search monuments by name, city or state. Filter by category, UNESCO status and historical period, then save your favourites.</p>
+  <form class="he-console" id="search-form" role="search" novalidate>
+    <div class="he-searchbar">
+      <span class="he-material lead" aria-hidden="true">search</span>
+      <input class="he-input" id="monument-search-input" type="search" autocomplete="off" placeholder="Search by monument, city, state or style…" aria-label="Search heritage places">
+      <button class="he-btn he-btn-gold" type="submit"><span class="he-material">search</span>Search</button>
+    </div>
+    <div class="he-filters">
+      <div><label for="f-state">State / UT</label><select class="he-select" id="f-state"></select></div>
+      <div><label for="f-category">Category</label><select class="he-select" id="f-category"></select></div>
+      <div><label for="f-era">Historical period</label><select class="he-select" id="f-era"></select></div>
+      <div><label for="f-sort">Sort by</label><select class="he-select" id="f-sort">
+        <option value="featured">Featured first</option><option value="name-asc">Name (A–Z)</option><option value="name-desc">Name (Z–A)</option>
+        <option value="oldest">Oldest period first</option><option value="newest">Newest period first</option><option value="state">State (A–Z)</option></select></div>
+      <div><label for="f-unesco">UNESCO</label><label class="he-check" for="f-unesco" style="text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" id="f-unesco"><span class="he-material" style="font-size:18px;color:var(--he-gold-dark)">verified</span>UNESCO only</label></div>
+    </div>
+    <div class="he-meta-bar" style="margin:0">
+      <div class="he-active-filters" id="active-filters" aria-live="polite"></div>
+      <button class="he-btn he-btn-ghost he-btn-sm" type="button" id="clear-filters" hidden><span class="he-material">restart_alt</span>Clear Filters</button>
+    </div>
+  </form>
+</div></section>
+<section class="he-subnav" aria-label="Categories"><div class="he-pills" id="cat-pills"></div></section>
+<div class="he-explore" id="destinations">
+  <div>
+    <span id="results-top" style="display:block;position:relative;top:-150px"></span>
+    <div class="he-meta-bar">
+      <div><h2>Heritage places</h2><p id="results-count" aria-live="polite">Loading…</p></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="he-source" id="data-source"><i></i>Built-in catalogue</span>
+      <a class="he-btn he-btn-light he-btn-sm" href="map.html"><span class="he-material">public</span>Open Map</a></div>
+    </div>
+    <div class="he-grid" id="results-grid"></div>
+    <div class="he-empty" id="results-empty" hidden><span class="he-material">search_off</span><h3>No heritage places match your search</h3><p>Try a different spelling, remove a filter, or clear everything and start again.</p><button class="he-btn he-btn-gold" type="button" id="empty-clear"><span class="he-material">restart_alt</span>Clear Filters</button></div>
+    <div class="he-pager" id="results-pager" hidden><span id="pager-info"></span><div class="he-pager-btns" id="pager-btns"></div></div>
+  </div>
+  <aside class="he-aside" aria-label="Explore tools">
+    <div class="he-side-card"><h3>Filter by realm</h3><div id="realms"></div></div>
+    <div class="he-season"><h3>Winter expeditions</h3><p>October to March is the most comfortable season for much of North, West and Central India. Download the best-time notes recorded for each place in the catalogue.</p><button class="he-btn he-btn-gold he-btn-block" type="button" id="download-guide"><span class="he-material">download</span>Download Seasonal Guide (.txt)</button></div>
+    <div class="he-side-card"><h3>Architectural lexicon</h3>
+      <div class="he-lex"><b>Nagara <span>Beehive shikhara</span></b><p>Northern temple style with curvilinear spires, as at Khajuraho and Konark.</p></div>
+      <div class="he-lex"><b>Dravidian <span>Pyramidal vimana</span></b><p>Southern style with towering gateways and stepped storeys, as at Thanjavur.</p></div>
+      <div class="he-lex"><b>Vesara <span>Star-shaped plinth</span></b><p>Deccan synthesis under the Chalukyas and Hoysalas, as at Belur.</p></div>
+      <div class="he-lex"><b>Indo-Islamic <span>Domes &amp; arches</span></b><p>True arches, domes and geometric inlay, as in the Qutub complex and Mughal tombs.</p></div></div>
+    <div class="he-side-card"><h3>Plan with official sources</h3><p class="he-help" style="line-height:1.6;margin:0 0 12px">Opening hours, tickets and access rules change. Confirm them before you travel.</p><a class="he-btn he-btn-light he-btn-block" href="https://asi.nic.in" target="_blank" rel="noopener noreferrer"><span class="he-material">open_in_new</span>Archaeological Survey of India</a></div>
+  </aside>
+</div>
+</main>
+<footer id="he-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/places-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/explore.js"></script>
+</body>
+</html>

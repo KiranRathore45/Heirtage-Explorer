@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Dashboard | Heritage Explorer</title>
+<meta name="description" content="Your Heritage Explorer profile, favourites, travel wishlist and recently viewed places.">
+<meta name="theme-color" content="#101D2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="he-body" id="top">
+<a class="he-skip" href="#main">Skip to content</a>
+<header id="he-header"></header>
+<noscript><p style="padding:96px 24px">Heritage Explorer needs JavaScript. <a href="index.html">Home</a> · <a href="explore.html">Explore</a> · <a href="states.html">States</a> · <a href="map.html">Map</a> · <a href="login.html">Login</a></p></noscript>
+<main id="main" class="he-page">
+<div id="dash-loading" class="he-dash" style="grid-template-columns:1fr" role="status" aria-live="polite">
+  <div class="he-main"><div class="he-skel" style="height:150px;border-radius:22px"></div>
+  <div class="he-stats"><div class="he-skel he-skel-block"></div><div class="he-skel he-skel-block"></div><div class="he-skel he-skel-block"></div><div class="he-skel he-skel-block"></div></div>
+  <div class="he-skel" style="height:220px;border-radius:20px"></div><p class="he-help" style="text-align:center"><span class="he-spin" style="display:block"></span>Loading your dashboard…</p></div></div>
+
+<div id="dash-unauth" class="he-container" style="padding:70px 24px" hidden><div class="he-state"><span class="he-material">lock</span><h2>Please log in to see your dashboard</h2><p>Your favourites, wishlist and profile are private to your account.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="he-btn he-btn-gold" href="login.html?next=user.html">Log in</a><a class="he-btn he-btn-ghost" href="login.html?mode=signup&next=user.html">Create account</a><a class="he-btn he-btn-light" href="explore.html">Keep exploring</a></div></div></div>
+
+<div id="dash-error" class="he-container" style="padding:70px 24px" hidden><div class="he-state" role="alert"><span class="he-material">cloud_off</span><h2 id="err-title">Something went wrong</h2><p id="err-text"></p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="he-btn he-btn-gold" type="button" data-retry><span class="he-material">refresh</span>Try again</button><a class="he-btn he-btn-light" href="index.html">Back to home</a></div></div></div>
+
+<div class="he-dash" id="dash-wrap" hidden>
+  <aside class="he-side" id="dash-side" aria-label="Dashboard" hidden>
+    <div class="he-side-me" id="side-me"></div>
+    <a href="#overview" data-nav class="active"><span class="he-material">dashboard</span>Overview</a>
+    <a href="#profile" data-nav><span class="he-material">person</span>Profile</a>
+    <a href="#favourites" data-nav><span class="he-material">favorite</span>My Favourites</a>
+    <a href="#wishlist" data-nav><span class="he-material">luggage</span>Travel Wishlist</a>
+    <a href="#recent" data-nav><span class="he-material">history</span>Recently Viewed</a>
+    <a href="#account" data-nav><span class="he-material">settings</span>Account</a><hr>
+    <a href="explore.html"><span class="he-material">travel_explore</span>Explore More</a>
+    <button type="button" data-logout><span class="he-material">logout</span>Logout</button>
+  </aside>
+  <div class="he-main" id="dash-content" hidden>
+    <span id="overview" style="display:block;position:relative;top:-100px"></span>
+    <section class="he-welcome" id="welcome"></section>
+    <div class="he-stats" id="stats"></div>
+    <section class="he-panel" id="profile"><div class="he-panel-h"><div><h2>Profile</h2><p>Your personal details</p></div></div><div id="profile-panel"></div></section>
+    <section class="he-panel" id="favourites"><div class="he-panel-h"><div><h2>My Favourites</h2><p id="fav-count"></p></div><a class="he-btn he-btn-light he-btn-sm" href="explore.html">Explore More</a></div><div id="fav-list"></div></section>
+    <section class="he-panel" id="wishlist"><div class="he-panel-h"><div><h2>Travel Wishlist</h2><p id="wish-count"></p></div><a class="he-btn he-btn-light he-btn-sm" href="explore.html">Find destinations</a></div><div id="wish-list"></div></section>
+    <section class="he-panel" id="recent"><div class="he-panel-h"><div><h2>Recently Viewed</h2><p id="recent-count"></p></div><button class="he-btn he-btn-ghost he-btn-sm" type="button" id="recent-clear" hidden>Clear history</button></div><div id="recent-list"></div></section>
+    <section class="he-panel" id="account"><div class="he-panel-h"><div><h2>Account actions</h2><p>Manage your sign-in and profile</p></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="he-btn" type="button" data-edit-profile><span class="he-material">edit</span>Edit Profile</button><button class="he-btn he-btn-light" type="button" id="send-reset"><span class="he-material">key</span>Email me a password reset link</button><button class="he-btn he-btn-danger" type="button" data-logout><span class="he-material">logout</span>Logout</button></div></section>
+  </div>
+</div>
+</main>
+<footer id="he-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/places-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
